@@ -8,17 +8,27 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/email")
+@RequestMapping("/notifications")
 public class EmailController {
 
     private final EmailService emailService;
 
-    @PostMapping("/send")
-    public void sendEmail(@RequestBody sendEmail request){
+    @PostMapping("/reservation-created")
+    public void sendEmail(@RequestBody String to){
         emailService.sendEmail(
-                request.getTo(),
-                request.getSubject(),
-                request.getText()
+               to,
+                NotificationConstants.RESERVATION_CREATED_SUBJECT,
+                NotificationConstants.RESERVATION_CREATED_TEXT
+        );
+    }
+
+    @PostMapping("/reservation-canceled")
+    public void sendEmailCanceled(@RequestBody String to){
+        emailService.sendEmail(
+                to,
+                NotificationConstants.RESERVATION_CANCELED_SUBJECT,
+                NotificationConstants.RESERVATION_CANCELED_TEXT
+
         );
     }
 
